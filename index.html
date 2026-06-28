@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Évaluation Bureautique & Numérique – OPTIM'PRO – ESRP Beauvoir</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ug-blue:#0066CC;--ug-orange:#FF9933;--ug-green:#99CC33;--ug-pink:#CC0066;--ug-light:#C7DEF1}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f4f6fa;color:#1a1a2e;min-height:100vh;padding:2rem 1rem}
+.wrap{max-width:720px;margin:0 auto}
+
+/* HEADER */
+.ug-header{background:var(--ug-blue);border-radius:12px;overflow:hidden;margin-bottom:1.5rem;box-shadow:0 4px 18px rgba(0,102,204,0.15)}
+.ug-stripe{display:flex;height:7px}
+.ug-stripe span{flex:1}
+.ug-stripe .s1{background:var(--ug-blue)}.ug-stripe .s2{background:var(--ug-pink)}.ug-stripe .s3{background:var(--ug-green)}.ug-stripe .s4{background:var(--ug-orange)}
+.ug-header-inner{padding:1.5rem 1.75rem 1.75rem}
+.ug-logo-row{display:flex;align-items:center;gap:10px;margin-bottom:0.75rem}
+.ug-logo-dots{display:flex;gap:5px}
+.ug-dot{width:12px;height:12px;border-radius:50%}
+.ug-label{font-size:11px;font-weight:600;color:rgba(255,255,255,0.7);letter-spacing:0.08em;text-transform:uppercase}
+.ug-header h1{color:#fff;font-size:22px;font-weight:600;margin-bottom:5px}
+.ug-header p{color:rgba(255,255,255,0.8);font-size:13px}
+.ug-prog-bar{height:5px;background:rgba(255,255,255,0.2);border-radius:99px;margin-top:1.1rem;overflow:hidden}
+.ug-prog-fill{height:100%;background:var(--ug-orange);border-radius:99px;transition:width 0.4s;width:0%}
+.ug-prog-lbl{font-size:12px;color:rgba(255,255,255,0.65);text-align:right;margin-top:5px}
+
+/* SECTIONS */
+.sec-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#555;margin:1.5rem 0 0.75rem;display:flex;align-items:center;gap:8px}
+.sec-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+
+/* QUESTIONS */
+.qcard{background:#fff;border:1px solid #e8eaf0;border-radius:12px;padding:1.25rem 1.4rem;margin-bottom:0.75rem;transition:border-color 0.2s;box-shadow:0 1px 4px rgba(0,0,0,0.04)}
+.qcard.answered{border-color:#c5cfe8}
+.qhead{display:flex;gap:10px;margin-bottom:0.9rem;align-items:flex-start}
+.qnum{font-size:12px;font-weight:700;min-width:24px;margin-top:2px;color:var(--ug-blue);flex-shrink:0}
+.qtext{font-size:14.5px;line-height:1.6;font-weight:500}
+.qtag{display:inline-block;font-size:10px;padding:2px 8px;border-radius:99px;margin-top:6px;font-weight:600}
+.tag-int{background:#FFF3E0;color:#E65100}
+.tag-av{background:#E8F5E9;color:#1B5E20}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts.solo{grid-template-columns:1fr}
+.obtn{background:#f7f8fc;border:1px solid #e2e6f0;border-radius:8px;padding:10px 14px;font-size:13.5px;cursor:pointer;text-align:left;color:#1a1a2e;line-height:1.45;transition:all 0.15s;font-family:'Segoe UI',Arial,sans-serif}
+.obtn:hover:not(:disabled){background:#fff;border-color:var(--ug-blue);color:var(--ug-blue)}
+.obtn.ok{background:#EAF5D3;border-color:#7ab82a;color:#1a4a00;font-weight:600}
+.obtn.ko{background:#FDECEA;border-color:#e24b4a;color:#5a0000;font-weight:600}
+.obtn:disabled{cursor:default}
+.fb{margin-top:0.75rem;font-size:13px;padding:10px 14px;border-radius:8px;line-height:1.6;display:none}
+.fb.ok{background:#EAF5D3;color:#27500A;border:1px solid #b8db85}
+.fb.ko{background:#FDECEA;color:#791F1F;border:1px solid #f7b4b4}
+.sep{border:none;border-top:1px solid #e8eaf0;margin:1.25rem 0}
+
+/* PRATIQUES */
+.prac-card{background:#fff;border:1px solid #e8eaf0;border-radius:12px;padding:1.25rem 1.4rem;margin-bottom:0.75rem;box-shadow:0 1px 4px rgba(0,0,0,0.04)}
+.prac-badges{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:0.75rem}
+.pbadge{font-size:11px;font-weight:600;padding:3px 11px;border-radius:99px}
+.pb-blue{background:#E3F0FF;color:#003880}
+.pb-org{background:#FFF3E0;color:#8a4500}
+.pb-green{background:#EAF5D3;color:#27500A}
+.pb-pink{background:#FCE4EC;color:#880E4F}
+.prac-card h3{font-size:15px;font-weight:600;margin-bottom:0.5rem;color:#1a1a2e}
+.prac-card p{font-size:13px;color:#555;line-height:1.65;margin-bottom:0.75rem}
+.tasklist{display:flex;flex-direction:column;gap:6px;margin-bottom:1rem}
+.titem{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.45}
+.tcb{width:18px;height:18px;border:1.5px solid #bbb;border-radius:4px;flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;margin-top:1px;background:#f7f8fc;transition:all 0.15s}
+.tcb.done{background:#EAF5D3;border-color:#7ab82a}
+.tcb i{font-size:12px;color:#27500A;display:none}
+.tcb.done i{display:block}
+.tlbl{cursor:pointer;color:#1a1a2e}
+.tlbl.done{text-decoration:line-through;color:#888}
+
+/* ZONE DE DEPOT FICHIERS */
+.upload-zone{border:2px dashed #c5cfe8;border-radius:10px;padding:1.25rem;text-align:center;background:#f7f9ff;cursor:pointer;transition:all 0.2s;margin-top:0.5rem}
+.upload-zone:hover,.upload-zone.drag{border-color:var(--ug-blue);background:#EBF3FF}
+.upload-zone.has-file{border-color:var(--ug-green);background:#EAF5D3;border-style:solid}
+.upload-zone i{font-size:28px;color:#7ab0e8;display:block;margin-bottom:6px}
+.upload-zone.has-file i{color:#7ab82a}
+.upload-zone p{font-size:13px;color:#555;margin:0}
+.upload-zone .hint{font-size:11px;color:#999;margin-top:3px}
+.upload-zone input[type=file]{display:none}
+.file-info{font-size:12px;color:#27500A;font-weight:600;margin-top:6px;display:none}
+.file-info.show{display:block}
+.file-preview{margin-top:8px;display:none}
+.file-preview.show{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #b8db85;border-radius:6px;padding:7px 10px}
+.file-preview i{font-size:20px;color:var(--ug-blue);flex-shrink:0}
+.file-preview .fname{font-size:12px;font-weight:600;color:#1a1a2e;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-preview .fsize{font-size:11px;color:#888}
+.remove-file{background:none;border:none;cursor:pointer;color:#e24b4a;font-size:16px;padding:2px;flex-shrink:0}
+
+/* SUBMIT */
+.submit-area{margin-top:1.5rem;background:#fff;border:1px solid #e8eaf0;border-radius:12px;padding:1.25rem 1.4rem;box-shadow:0 1px 4px rgba(0,0,0,0.04)}
+.info-row{font-size:13px;color:#555;margin-bottom:0.75rem;padding:10px 14px;background:#f7f8fc;border-radius:8px;border:1px solid #e2e6f0}
+.name-row{display:flex;gap:8px;margin-bottom:0.75rem}
+.name-row input{flex:1;font-size:13px;padding:10px 13px;border:1px solid #c5cfe8;border-radius:8px;background:#fff;color:#1a1a2e;outline:none;transition:border-color 0.2s;font-family:'Segoe UI',Arial,sans-serif}
+.name-row input:focus{border-color:var(--ug-blue)}
+.btn-primary{background:var(--ug-blue);color:#fff;border:none;border-radius:8px;padding:12px 20px;font-size:14px;font-weight:600;cursor:pointer;transition:opacity 0.15s;width:100%;font-family:'Segoe UI',Arial,sans-serif}
+.btn-primary:hover{opacity:0.88}
+
+/* SCORE */
+.score-panel{display:none;background:#fff;border:1px solid #e8eaf0;border-radius:12px;overflow:hidden;margin-top:1.5rem;box-shadow:0 4px 18px rgba(0,0,0,0.07)}
+.score-panel.show{display:block}
+.score-top{padding:1.5rem 1.75rem;border-bottom:5px solid var(--ug-orange)}
+.score-top.niv0{border-color:#E24B4A}.score-top.niv1{border-color:var(--ug-orange)}.score-top.niv2{border-color:var(--ug-blue)}.score-top.niv3{border-color:var(--ug-green)}
+.niv-badge{display:inline-block;font-size:12px;font-weight:700;padding:4px 14px;border-radius:99px;margin-bottom:0.6rem}
+.niv0-b{background:#FDECEA;color:#791F1F}.niv1-b{background:#FFF3E0;color:#8a4500}.niv2-b{background:#E3F0FF;color:#003880}.niv3-b{background:#EAF5D3;color:#27500A}
+.score-top h2{font-size:18px;font-weight:600;margin-bottom:5px}
+.score-top p{font-size:13.5px;color:#444;line-height:1.6}
+.score-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #e8eaf0}
+.sc{padding:1.1rem;text-align:center;border-right:1px solid #e8eaf0}
+.sc:last-child{border-right:none}
+.sc .val{font-size:28px;font-weight:700;margin-bottom:4px}
+.sc .lbl{font-size:11px;color:#777}
+.score-tip{padding:1.1rem 1.75rem;font-size:13px;color:#444;line-height:1.7;border-top:1px solid #e8eaf0;background:#f7f8fc}
+
+/* FICHIERS DÉPOSÉS RECAP */
+.files-recap{padding:1rem 1.75rem;border-top:1px solid #e8eaf0;background:#fff}
+.files-recap h4{font-size:13px;font-weight:600;margin-bottom:0.6rem;color:#555}
+.file-chip{display:inline-flex;align-items:center;gap:6px;background:#E3F0FF;color:#003880;border-radius:99px;padding:4px 12px;font-size:12px;font-weight:500;margin:3px 3px 3px 0}
+.file-chip i{font-size:14px}
+.no-files{font-size:12px;color:#aaa;font-style:italic}
+
+/* ACTIONS */
+.action-row{display:flex;gap:8px;flex-wrap:wrap;padding:1.1rem 1.5rem;border-top:1px solid #e8eaf0;background:#fff}
+.abtn{flex:1;min-width:140px;padding:10px 14px;border:1px solid #c5cfe8;border-radius:8px;background:#f7f8fc;color:#1a1a2e;font-size:13px;font-weight:500;cursor:pointer;text-align:center;transition:all 0.15s;display:flex;align-items:center;justify-content:center;gap:7px;font-family:'Segoe UI',Arial,sans-serif}
+.abtn:hover{background:#fff;border-color:var(--ug-blue);color:var(--ug-blue)}
+.abtn.primary{background:var(--ug-blue);color:#fff;border-color:var(--ug-blue)}
+.abtn.primary:hover{opacity:0.88;color:#fff}
+
+/* EMAIL */
+.email-section{padding:0 1.5rem 1.1rem;background:#fff;display:none;border-top:1px solid #e8eaf0}
+.email-section h4{font-size:13px;font-weight:600;margin:0.75rem 0 0.5rem;color:#333}
+.email-section input{width:100%;font-size:13px;padding:10px 13px;border:1px solid #c5cfe8;border-radius:8px;background:#fff;color:#1a1a2e;margin-bottom:8px;font-family:'Segoe UI',Arial,sans-serif;outline:none}
+.email-section input:focus{border-color:var(--ug-blue)}
+.email-note{font-size:12px;color:#888;margin-bottom:8px;line-height:1.5}
+.email-send-btn{background:var(--ug-blue);color:#fff;border:none;border-radius:8px;padding:10px 16px;font-size:13px;font-weight:600;cursor:pointer;width:100%;font-family:'Segoe UI',Arial,sans-serif;display:flex;align-items:center;justify-content:center;gap:7px}
+.confirm-msg{font-size:12px;color:#27500A;padding:8px 0;display:none;text-align:center}
+
+.footer{text-align:center;font-size:11px;color:#aaa;margin-top:2rem;padding-bottom:2rem}
+
+@media(max-width:520px){
+  .opts{grid-template-columns:1fr}
+  .action-row{flex-direction:column}
+  .name-row{flex-direction:column}
+}
+@media print{
+  body{background:#fff;padding:0}
+  .submit-area,.action-row,.email-section,.ug-prog-bar,.ug-prog-lbl,.upload-zone,.remove-file{display:none!important}
+  .score-panel.show{box-shadow:none;border:1px solid #ccc}
+  .prac-card{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="ug-header">
+  <div class="ug-stripe"><span class="s1"></span><span class="s2"></span><span class="s3"></span><span class="s4"></span></div>
+  <div class="ug-header-inner">
+    <div class="ug-logo-row">
+      <div class="ug-logo-dots">
+        <div class="ug-dot" style="background:#CC0066"></div>
+        <div class="ug-dot" style="background:#99CC33"></div>
+        <div class="ug-dot" style="background:#FF9933"></div>
+      </div>
+      <span class="ug-label">UGECAM Île-de-France · ESRP Beauvoir · OPTIM'PRO</span>
+    </div>
+    <h1>Évaluation Bureautique &amp; Numérique</h1>
+    <p>Adultes en reconversion professionnelle · Niveaux intermédiaire et avancé</p>
+    <div class="ug-prog-bar"><div class="ug-prog-fill" id="prog"></div></div>
+    <p class="ug-prog-lbl" id="prog-lbl">0 / 25 réponses</p>
+  </div>
+</div>
+
+<!-- ======= QUESTIONS ======= -->
+<p class="sec-title"><span class="sec-dot" style="background:#0066CC"></span>Partie 1 — Traitement de texte (Word)</p>
+
+<div class="qcard" id="qc1"><div class="qhead"><span class="qnum">01</span><div><div class="qtext">Quelle fonctionnalité Word permet d'assurer une mise en forme homogène sur tout un document professionnel ?</div><span class="qtag tag-int">Intermédiaire</span></div></div>
+<div class="opts" id="q1"><button class="obtn" onclick="ans(1,'A')">Le gras et l'italique manuels</button><button class="obtn" onclick="ans(1,'B')">Les styles de paragraphe (Titre 1, Titre 2, Normal…)</button><button class="obtn" onclick="ans(1,'C')">La correction automatique</button><button class="obtn" onclick="ans(1,'D')">Le mode lecture</button></div>
+<div class="fb" id="fb1"></div></div>
+
+<div class="qcard" id="qc2"><div class="qhead"><span class="qnum">02</span><div><div class="qtext">Pour créer une table des matières automatique dans Word, il faut au préalable :</div><span class="qtag tag-int">Intermédiaire</span></div></div>
+<div class="opts" id="q2"><button class="obtn" onclick="ans(2,'A')">Mettre les titres en gras et les souligner</button><button class="obtn" onclick="ans(2,'B')">Insérer des sauts de page entre chaque section</button><button class="obtn" onclick="ans(2,'C')">Appliquer les styles Titre 1, Titre 2… sur les titres du document</button><button class="obtn" onclick="ans(2,'D')">Numéroter les paragraphes à la main</button></div>
+<div class="fb" id="fb2"></div></div>
+
+<div class="qcard" id="qc3"><div class="qhead"><span class="qnum">03</span><div><div class="qtext">Qu'est-ce que le publipostage (ou mailing) dans Word ?</div><span class="qtag tag-av">Avancé</span></div></div>
+<div class="opts solo" id="q3"><button class="obtn" onclick="ans(3,'A')">Une fonction pour envoyer des e-mails directement depuis Word</button><button class="obtn" onclick="ans(3,'B')">Une technique pour fusionner un document type avec une liste de données afin de générer des courriers personnalisés</button><button class="obtn" onclick="ans(3,'C')">Un outil de traduction automatique du document</button><button class="obtn" onclick="ans(3,'D')">Un mode d'impression recto-verso</button></div>
+<div class="fb" id="fb3"></div></div>
+
+<div class="qcard" id="qc4"><div class="qhead"><span class="qnum">04</span><div><div class="qtext">Dans un document Word, où insère-t-on les numéros de page de façon professionnelle ?</div><span class="qtag tag-int">Intermédiaire</span></div></div>
+<div class="opts" id="q4"><button class="obtn" onclick="ans(4,'A')">Directement dans le corps du texte à la main</button><button class="obtn" onclick="ans(4,'B')">Dans l'en-tête ou le pied de page via Insertion</button><button class="obtn" onclick="ans(4,'C')">Dans la barre d'état en bas de l'écran</button><button class="obtn" onclick="ans(4,'D')">Dans les propriétés du fichier</button></div>
+<div class="fb" id="fb4"></div></div>
+
+<div class="qcard" id="qc5"><div class="qhead"><span class="qnum">05</span><div><div class="qtext">Quelle est la différence entre un fichier .docx et un fichier .pdf ?</div><span class="qtag tag-int">Intermédiaire</span></div></div>
+<div class="opts solo" id="q5"><button class="obtn" onclick="ans(5,'A')">Il n'y a aucune différence, les deux formats sont identiques</button><button class="obtn" onclick="ans(5,'B')">Le .docx est modifiable (Word) ; le .pdf est un format figé, universel, idéal pour diffuser un document final</button><button class="obtn" onclick="ans(5,'C')">Le .pdf s'ouvre uniquement sur Mac</button><button class="obtn" onclick="ans(5,'D')">Le .docx est plus sécurisé que le .pdf</button></div>
+<div class="fb" id="fb5"></div></div>
+
+<hr class="sep">
+<p class="sec-title"><span class="sec-dot" style="background:#99CC33"></span>Partie 2 — Tableur (Excel)</p>
+
+<div class="qcard" id="qc6"><div class="qhead"><span class="qnum">06</span><div><div class="qtext">Quelle formule calcule la somme des cellules A1 à A10 dans Excel ?</div><span class="qtag tag-int">Intermédiaire</span></div></div>
+<div class="opts" id="q6"><button class="obtn" onclick="ans(6,'A')">=TOTAL(A1:A10)</button><button class="obtn" onclick="ans(6,'B')">=SOMME(A1:A10)</button><button class="obtn" onclick="ans(6,'C')">=ADDITION(A1,A10)</button><button class="obtn" onclick="ans(6,'D')">=CALCUL(A1:A10)</button></div>
+<div class="fb" id="fb6"></div></div>
+
+<div class="qcard" id="qc7"><div class="qhead"><span class="qnum">07</span><div><div class="qtext">Dans une formule Excel, à quoi sert le signe $ (par exemple dans $A$1) ?</div><span class="qtag tag-av">Avancé</span></div></div>
+<div class="opts solo" id="q7"><button class="obtn" onclick="ans(7,'A')">Il indique un montant en dollars américains</button><button class="obtn" onclick="ans(7,'B')">Il fige la référence de la cellule (référence absolue) pour qu'elle ne change pas quand on copie la formule</button><button class="obtn" onclick="ans(7,'C')">Il protège la cellule contre les modifications</button><button class="obtn" onclick="ans(7,'D')">Il affiche la valeur en format monétaire euros</button></div>
+<div class="fb" id="fb7"></div></div>
+
+<div class="qcard" id="qc8"><div class="qhead"><span class="qnum">08</span><div><div class="qtext">À quoi sert un tableau croisé dynamique (TCD) dans Excel ?</div><span class="qtag tag-av">Avancé</span></div></div>
+<div class="opts solo" id="q8"><button class="obtn" onclick="ans(8,'A')">À mettre en forme les cellules automatiquement</button><button class="obtn" onclick="ans(8,'B')">À synthétiser et analyser de grandes quantités de données sans écrire de formules complexes</button><button class="obtn" onclick="ans(8,'C')">À créer des graphiques animés</button><button class="obtn" onclick="ans(8,'D')">À importer des données depuis Internet</button></div>
+<div class="fb" id="fb8"></div></div>
+
+<div class="qcard" id="qc9"><div class="qhead"><span class="qnum">09</span><div><div class="qtext">La mise en forme conditionnelle dans Excel permet de :</div><span class="qtag tag-int">Intermédiaire</span></div></div>
+<div class="opts solo" id="q9"><button class="obtn" onclick="ans(9,'A')">Modifier automatiquement l'apparence des cellules selon leur valeur ou contenu</button><button class="obtn" onclick="ans(9,'B')">Protéger les cellules par un mot de passe</button><button class="obtn" onclick="ans(9,'C')">Filtrer les lignes selon leur couleur uniquement</button><button class="obtn" onclick="ans(9,'D')">Importer une mise en forme depuis Word</button></div>
+<div class="fb" id="fb9"></div></div>
+
+<div class="qcard" id="qc10"><div class="qhead"><span class="qnum">10</span><div><div class="qtext">Quelle est la bonne pratique pour nommer un fichier professionnel ?</div><span class="qtag tag-int">Intermédiaire</span></div></div>
+<div class="opts solo" id="q10"><button class="obtn" onclick="ans(10,'A')">Document final VVVF ok def 2024.xlsx</button><button class="obtn" onclick="ans(10,'B')">20240615_Suivi_depenses_T1_v1.xlsx</button><button class="obtn" onclick="ans(10,'C')">Truc important ne pas supprimer.xlsx</button><button class="obtn" onclick="ans(10,'D')">fic1.xlsx</button></div>
+<div class="fb" id="fb10"></div></div>
+
+<hr class="sep">
+<p class="sec-title"><span class="sec-dot" style="background:#FF9933"></span>Partie 3 — Présentation (PowerPoint)</p>
+
+<div class="qcard" id="qc11"><div class="qhead"><span class="qnum">11</span><div><div class="qtext">Dans un PowerPoint professionnel, qu'est-ce qu'un "masque des diapositives" ?</div><span class="qtag tag-av">Avancé</span></div></div>
+<div class="opts solo" id="q11"><button class="obtn" onclick="ans(11,'A')">Une diapositive cachée, non visible en présentation</button><button class="obtn" onclick="ans(11,'B')">Un modèle global qui définit la mise en forme, les polices et les couleurs de toutes les diapositives</button><button class="obtn" onclick="ans(11,'C')">Un fond noir qui masque le contenu pendant la présentation</button><button class="obtn" onclick="ans(11,'D')">Un outil pour cacher les annotations du présentateur</button></div>
+<div class="fb" id="fb11"></div></div>
+
+<div class="qcard" id="qc12"><div class="qhead"><span class="qnum">12</span><div><div class="qtext">Pour une présentation orale professionnelle, quelle règle de base s'applique au texte sur les diapositives ?</div><span class="qtag tag-int">Intermédiaire</span></div></div>
+<div class="opts solo" id="q12"><button class="obtn" onclick="ans(12,'A')">Mettre le plus de texte possible pour être exhaustif</button><button class="obtn" onclick="ans(12,'B')">Un titre et quelques points clés courts — la diapositive soutient le discours, elle ne le remplace pas</button><button class="obtn" onclick="ans(12,'C')">Un seul mot par diapositive</button><button class="obtn" onclick="ans(12,'D')">Aucun texte, uniquement des images</button></div>
+<div class="fb" id="fb12"></div></div>
+
+<hr class="sep">
+<p class="sec-title"><span class="sec-dot" style="background:#CC0066"></span>Partie 4 — Internet &amp; messagerie professionnelle</p>
+
+<div class="qcard" id="qc13"><div class="qhead"><span class="qnum">13</span><div><div class="qtext">Quelle est la différence entre "Répondre" et "Répondre à tous" dans un e-mail ?</div><span class="qtag tag-int">Intermédiaire</span></div></div>
+<div class="opts solo" id="q13"><button class="obtn" onclick="ans(13,'A')">"Répondre à tous" envoie à tous vos contacts</button><button class="obtn" onclick="ans(13,'B')">"Répondre" répond uniquement à l'expéditeur ; "Répondre à tous" inclut aussi les personnes en copie (CC)</button><button class="obtn" onclick="ans(13,'C')">Les deux fonctions sont identiques</button><button class="obtn" onclick="ans(13,'D')">"Répondre à tous" transfère l'e-mail à toute la liste de diffusion</button></div>
+<div class="fb" id="fb13"></div></div>
+
+<div class="qcard" id="qc14"><div class="qhead"><span class="qnum">14</span><div><div class="qtext">Qu'est-ce que le phishing (hameçonnage) ?</div><span class="qtag tag-int">Intermédiaire</span></div></div>
+<div class="opts solo" id="q14"><button class="obtn" onclick="ans(14,'A')">Un logiciel antivirus gratuit</button><button class="obtn" onclick="ans(14,'B')">Une technique frauduleuse visant à obtenir des informations personnelles en usurpant l'identité d'un organisme de confiance</button><button class="obtn" onclick="ans(14,'C')">Un moteur de recherche spécialisé</button><button class="obtn" onclick="ans(14,'D')">Un outil de compression de fichiers</button></div>
+<div class="fb" id="fb14"></div></div>
+
+<div class="qcard" id="qc15"><div class="qhead"><span class="qnum">15</span><div><div class="qtext">Dans un e-mail professionnel, à quoi sert le champ "Cci" (copie cachée) ?</div><span class="qtag tag-av">Avancé</span></div></div>
+<div class="opts solo" id="q15"><button class="obtn" onclick="ans(15,'A')">À envoyer l'e-mail en priorité urgente</button><button class="obtn" onclick="ans(15,'B')">À ajouter des destinataires dont les adresses ne seront pas visibles par les autres</button><button class="obtn" onclick="ans(15,'C')">À chiffrer automatiquement le contenu</button><button class="obtn" onclick="ans(15,'D')">À copier un fichier joint automatiquement</button></div>
+<div class="fb" id="fb15"></div></div>
+
+<div class="qcard" id="qc16"><div class="qhead"><span class="qnum">16</span><div><div class="qtext">Comment vérifier qu'un site web est sécurisé avant d'y saisir des informations personnelles ?</div><span class="qtag tag-int">Intermédiaire</span></div></div>
+<div class="opts solo" id="q16"><button class="obtn" onclick="ans(16,'A')">L'URL commence par "https://" et un cadenas est visible dans la barre d'adresse</button><button class="obtn" onclick="ans(16,'B')">Le site affiche beaucoup de publicités</button><button class="obtn" onclick="ans(16,'C')">La page se charge rapidement</button><button class="obtn" onclick="ans(16,'D')">Le site a un beau design graphique</button></div>
+<div class="fb" id="fb16"></div></div>
+
+<hr class="sep">
+<p class="sec-title"><span class="sec-dot" style="background:#0066CC"></span>Partie 5 — Outils numériques collaboratifs &amp; IA</p>
+
+<div class="qcard" id="qc17"><div class="qhead"><span class="qnum">17</span><div><div class="qtext">Quel est l'avantage principal d'un document partagé sur le cloud (Google Drive, OneDrive) ?</div><span class="qtag tag-int">Intermédiaire</span></div></div>
+<div class="opts solo" id="q17"><button class="obtn" onclick="ans(17,'A')">Il occupe moins d'espace sur le disque dur</button><button class="obtn" onclick="ans(17,'B')">Plusieurs personnes peuvent collaborer en temps réel sur le même document depuis n'importe quel appareil</button><button class="obtn" onclick="ans(17,'C')">Il se met à jour automatiquement en générant du contenu</button><button class="obtn" onclick="ans(17,'D')">Il s'imprime automatiquement chaque matin</button></div>
+<div class="fb" id="fb17"></div></div>
+
+<div class="qcard" id="qc18"><div class="qhead"><span class="qnum">18</span><div><div class="qtext">Qu'est-ce qu'un "prompt" dans le contexte de l'intelligence artificielle générative ?</div><span class="qtag tag-int">Intermédiaire</span></div></div>
+<div class="opts solo" id="q18"><button class="obtn" onclick="ans(18,'A')">Un programme qui installe l'IA sur un ordinateur</button><button class="obtn" onclick="ans(18,'B')">Une instruction ou question rédigée par l'utilisateur pour obtenir une réponse de l'IA</button><button class="obtn" onclick="ans(18,'C')">Un bug informatique courant dans les outils d'IA</button><button class="obtn" onclick="ans(18,'D')">Un mot de passe pour accéder à un outil d'IA</button></div>
+<div class="fb" id="fb18"></div></div>
+
+<div class="qcard" id="qc19"><div class="qhead"><span class="qnum">19</span><div><div class="qtext">En contexte professionnel, quel comportement est adapté vis-à-vis des informations confidentielles et de l'IA ?</div><span class="qtag tag-av">Avancé</span></div></div>
+<div class="opts solo" id="q19"><button class="obtn" onclick="ans(19,'A')">Les partager librement pour obtenir de meilleures réponses</button><button class="obtn" onclick="ans(19,'B')">Ne jamais saisir de données confidentielles ou personnelles dans un outil d'IA public</button><button class="obtn" onclick="ans(19,'C')">Utiliser l'IA uniquement le week-end pour limiter les risques</button><button class="obtn" onclick="ans(19,'D')">Demander à l'IA de garder le secret sur les données partagées</button></div>
+<div class="fb" id="fb19"></div></div>
+
+<hr class="sep">
+<p class="sec-title"><span class="sec-dot" style="background:#FF9933"></span>Partie 6 — Sécurité numérique &amp; RGPD</p>
+
+<div class="qcard" id="qc20"><div class="qhead"><span class="qnum">20</span><div><div class="qtext">Qu'est-ce que le RGPD ?</div><span class="qtag tag-av">Avancé</span></div></div>
+<div class="opts solo" id="q20"><button class="obtn" onclick="ans(20,'A')">Un logiciel antivirus européen</button><button class="obtn" onclick="ans(20,'B')">Le Règlement Général sur la Protection des Données, encadrant l'utilisation des données personnelles en Europe</button><button class="obtn" onclick="ans(20,'C')">Un réseau social professionnel pour les ressources humaines</button><button class="obtn" onclick="ans(20,'D')">Un format de fichier sécurisé</button></div>
+<div class="fb" id="fb20"></div></div>
+
+<div class="qcard" id="qc21"><div class="qhead"><span class="qnum">21</span><div><div class="qtext">Que faire si vous recevez un e-mail suspect demandant vos identifiants ou coordonnées bancaires ?</div><span class="qtag tag-int">Intermédiaire</span></div></div>
+<div class="opts solo" id="q21"><button class="obtn" onclick="ans(21,'A')">Répondre rapidement pour sécuriser son compte</button><button class="obtn" onclick="ans(21,'B')">Ne pas cliquer sur les liens, ne pas répondre, signaler comme spam et alerter votre responsable</button><button class="obtn" onclick="ans(21,'C')">Transférer l'e-mail à tous vos collègues pour les prévenir</button><button class="obtn" onclick="ans(21,'D')">Appeler le numéro indiqué dans l'e-mail pour vérifier</button></div>
+<div class="fb" id="fb21"></div></div>
+
+<hr class="sep">
+<p class="sec-title"><span class="sec-dot" style="background:#99CC33"></span>Partie 7 — Écrits &amp; communication professionnels</p>
+
+<div class="qcard" id="qc22"><div class="qhead"><span class="qnum">22</span><div><div class="qtext">Dans un e-mail professionnel, quelle est la structure recommandée ?</div><span class="qtag tag-int">Intermédiaire</span></div></div>
+<div class="opts solo" id="q22"><button class="obtn" onclick="ans(22,'A')">Objet clair + formule d'appel + corps structuré + formule de politesse + signature</button><button class="obtn" onclick="ans(22,'B')">Corps du message uniquement, sans formule</button><button class="obtn" onclick="ans(22,'C')">Objet vide + texte en majuscules + sans signature</button><button class="obtn" onclick="ans(22,'D')">Signature en premier + objet à la fin</button></div>
+<div class="fb" id="fb22"></div></div>
+
+<div class="qcard" id="qc23"><div class="qhead"><span class="qnum">23</span><div><div class="qtext">Un compte rendu de réunion doit obligatoirement contenir :</div><span class="qtag tag-int">Intermédiaire</span></div></div>
+<div class="opts solo" id="q23"><button class="obtn" onclick="ans(23,'A')">Les opinions personnelles du rédacteur sur chaque participant</button><button class="obtn" onclick="ans(23,'B')">Date, participants, ordre du jour, points abordés, décisions prises et actions à mener</button><button class="obtn" onclick="ans(23,'C')">Uniquement la liste des présents et la date</button><button class="obtn" onclick="ans(23,'D')">Un résumé informel envoyé par SMS</button></div>
+<div class="fb" id="fb23"></div></div>
+
+<div class="qcard" id="qc24"><div class="qhead"><span class="qnum">24</span><div><div class="qtext">Quelle formule de politesse convient pour clore un e-mail à un supérieur hiérarchique ?</div><span class="qtag tag-int">Intermédiaire</span></div></div>
+<div class="opts" id="q24"><button class="obtn" onclick="ans(24,'A')">Bisous</button><button class="obtn" onclick="ans(24,'B')">À plus !</button><button class="obtn" onclick="ans(24,'C')">Cordialement, / Bien cordialement,</button><button class="obtn" onclick="ans(24,'D')">Salut chef</button></div>
+<div class="fb" id="fb24"></div></div>
+
+<div class="qcard" id="qc25"><div class="qhead"><span class="qnum">25</span><div><div class="qtext">Vous rédigez un rapport Word de 15 pages avec plusieurs chapitres. Quelle démarche professionnelle est la plus efficace ?</div><span class="qtag tag-av">Avancé</span></div></div>
+<div class="opts solo" id="q25"><button class="obtn" onclick="ans(25,'A')">Écrire tout le texte, puis formater manuellement chaque titre à la fin</button><button class="obtn" onclick="ans(25,'B')">Définir les styles de titres dès le début, rédiger le contenu, insérer une table des matières automatique, ajouter la pagination, puis enregistrer en PDF pour diffusion</button><button class="obtn" onclick="ans(25,'C')">Copier-coller le texte depuis un e-mail sans mise en forme</button><button class="obtn" onclick="ans(25,'D')">Photographier chaque page et les insérer comme images dans Word</button></div>
+<div class="fb" id="fb25"></div></div>
+
+<!-- ======= MISES EN SITUATION PRATIQUES ======= -->
+<hr class="sep">
+<p class="sec-title"><span class="sec-dot" style="background:#0066CC"></span>Partie 8 — Mises en situation pratiques</p>
+
+<!-- PRATIQUE 1 -->
+<div class="prac-card">
+  <div class="prac-badges"><span class="pbadge pb-blue">Mise en situation 1</span><span class="pbadge pb-org">Word · 20 min</span></div>
+  <h3>Rédiger une note de service</h3>
+  <p>Rédigez une note de service pour informer l'équipe d'un changement d'horaires à compter du 1er janvier. Cochez chaque étape réalisée, puis déposez vos fichiers ci-dessous.</p>
+  <ul class="tasklist">
+    <li class="titem"><div class="tcb" onclick="toggleTask(this)"><i class="ti ti-check"></i></div><span class="tlbl" onclick="toggleTask(this.previousElementSibling)">Créer et enregistrer le fichier Word avec un nom professionnel (ex : Note_service_horaires_NomPrenom.docx)</span></li>
+    <li class="titem"><div class="tcb" onclick="toggleTask(this)"><i class="ti ti-check"></i></div><span class="tlbl" onclick="toggleTask(this.previousElementSibling)">Appliquer le style "Titre 1" sur l'intitulé et le style "Normal" pour le corps du texte</span></li>
+    <li class="titem"><div class="tcb" onclick="toggleTask(this)"><i class="ti ti-check"></i></div><span class="tlbl" onclick="toggleTask(this.previousElementSibling)">Insérer les mentions obligatoires : À, De, Date, Objet</span></li>
+    <li class="titem"><div class="tcb" onclick="toggleTask(this)"><i class="ti ti-check"></i></div><span class="tlbl" onclick="toggleTask(this.previousElementSibling)">Rédiger un corps de texte clair et professionnel (5 à 8 lignes)</span></li>
+    <li class="titem"><div class="tcb" onclick="toggleTask(this)"><i class="ti ti-check"></i></div><span class="tlbl" onclick="toggleTask(this.previousElementSibling)">Ajouter un pied de page avec le numéro de page</span></li>
+    <li class="titem"><div class="tcb" onclick="toggleTask(this)"><i class="ti ti-check"></i></div><span class="tlbl" onclick="toggleTask(this.previousElementSibling)">Exporter le document en PDF via Fichier > Enregistrer sous</span></li>
+  </ul>
+  <div style="margin-top:0.5rem">
+    <p style="font-size:12px;font-weight:600;color:#555;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.05em">Déposer vos fichiers (Word + PDF)</p>
+    <div class="upload-zone" id="uz1" onclick="document.getElementById('fi1').click()" ondragover="dragOver(event,'uz1')" ondragleave="dragLeave('uz1')" ondrop="dropFile(event,'uz1','fi1','fp1','fn1','fs1')">
+      <input type="file" id="fi1" multiple accept=".doc,.docx,.pdf" onchange="handleFile('fi1','uz1','fp1','fn1','fs1',1)">
+      <i class="ti ti-cloud-upload"></i>
+      <p>Cliquez ou glissez-déposez vos fichiers ici</p>
+      <p class="hint">Formats acceptés : .docx, .pdf · Plusieurs fichiers possibles</p>
+    </div>
+    <div class="file-preview" id="fp1">
+      <i class="ti ti-file-text"></i>
+      <span class="fname" id="fn1"></span>
+      <span class="fsize" id="fs1"></span>
+      <button class="remove-file" onclick="removeFile('uz1','fp1','fi1',1)" title="Supprimer"><i class="ti ti-x"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- PRATIQUE 2 -->
+<div class="prac-card">
+  <div class="prac-badges"><span class="pbadge pb-blue">Mise en situation 2</span><span class="pbadge pb-green">Excel · 25 min</span></div>
+  <h3>Tableau de suivi de dépenses</h3>
+  <p>Créez un tableau de suivi des dépenses mensuelles sur 3 mois avec alertes visuelles en cas de dépassement de budget.</p>
+  <ul class="tasklist">
+    <li class="titem"><div class="tcb" onclick="toggleTask(this)"><i class="ti ti-check"></i></div><span class="tlbl" onclick="toggleTask(this.previousElementSibling)">Créer un tableau avec les colonnes : Catégorie, Janv., Févr., Mars, Total, Budget, Écart</span></li>
+    <li class="titem"><div class="tcb" onclick="toggleTask(this)"><i class="ti ti-check"></i></div><span class="tlbl" onclick="toggleTask(this.previousElementSibling)">Saisir au moins 5 catégories de dépenses (loyer, fournitures, déplacements…)</span></li>
+    <li class="titem"><div class="tcb" onclick="toggleTask(this)"><i class="ti ti-check"></i></div><span class="tlbl" onclick="toggleTask(this.previousElementSibling)">Utiliser =SOMME() pour calculer les totaux par ligne</span></li>
+    <li class="titem"><div class="tcb" onclick="toggleTask(this)"><i class="ti ti-check"></i></div><span class="tlbl" onclick="toggleTask(this.previousElementSibling)">Calculer l'Écart avec une formule (Total - Budget)</span></li>
+    <li class="titem"><div class="tcb" onclick="toggleTask(this)"><i class="ti ti-check"></i></div><span class="tlbl" onclick="toggleTask(this.previousElementSibling)">Appliquer une mise en forme conditionnelle : rouge si dépassement, vert si budget respecté</span></li>
+    <li class="titem"><div class="tcb" onclick="toggleTask(this)"><i class="ti ti-check"></i></div><span class="tlbl" onclick="toggleTask(this.previousElementSibling)">Insérer un graphique en barres représentant les dépenses par catégorie</span></li>
+  </ul>
+  <div style="margin-top:0.5rem">
+    <p style="font-size:12px;font-weight:600;color:#555;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.05em">Déposer votre fichier Excel</p>
+    <div class="upload-zone" id="uz2" onclick="document.getElementById('fi2').click()" ondragover="dragOver(event,'uz2')" ondragleave="dragLeave('uz2')" ondrop="dropFile(event,'uz2','fi2','fp2','fn2','fs2')">
+      <input type="file" id="fi2" multiple accept=".xls,.xlsx,.csv" onchange="handleFile('fi2','uz2','fp2','fn2','fs2',2)">
+      <i class="ti ti-cloud-upload"></i>
+      <p>Cliquez ou glissez-déposez votre fichier ici</p>
+      <p class="hint">Formats acceptés : .xlsx, .xls, .csv</p>
+    </div>
+    <div class="file-preview" id="fp2">
+      <i class="ti ti-file-spreadsheet"></i>
+      <span class="fname" id="fn2"></span>
+      <span class="fsize" id="fs2"></span>
+      <button class="remove-file" onclick="removeFile('uz2','fp2','fi2',2)" title="Supprimer"><i class="ti ti-x"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- PRATIQUE 3 -->
+<div class="prac-card">
+  <div class="prac-badges"><span class="pbadge pb-blue">Mise en situation 3</span><span class="pbadge pb-org">Multi-outils · 15 min</span></div>
+  <h3>E-mail de bilan trimestriel</h3>
+  <p>En vous appuyant sur le tableau Excel réalisé, rédigez un e-mail professionnel à votre responsable pour lui présenter le bilan trimestriel. Cochez les étapes, déposez une capture d'écran ou l'export de votre e-mail.</p>
+  <ul class="tasklist">
+    <li class="titem"><div class="tcb" onclick="toggleTask(this)"><i class="ti ti-check"></i></div><span class="tlbl" onclick="toggleTask(this.previousElementSibling)">Rédiger un objet clair et précis (ex : "Bilan dépenses T1 2025 – Pour validation")</span></li>
+    <li class="titem"><div class="tcb" onclick="toggleTask(this)"><i class="ti ti-check"></i></div><span class="tlbl" onclick="toggleTask(this.previousElementSibling)">Utiliser une formule d'appel professionnelle appropriée</span></li>
+    <li class="titem"><div class="tcb" onclick="toggleTask(this)"><i class="ti ti-check"></i></div><span class="tlbl" onclick="toggleTask(this.previousElementSibling)">Rédiger un corps structuré : contexte, synthèse des résultats, point d'alerte, demande d'action</span></li>
+    <li class="titem"><div class="tcb" onclick="toggleTask(this)"><i class="ti ti-check"></i></div><span class="tlbl" onclick="toggleTask(this.previousElementSibling)">Joindre les fichiers Excel et PDF, mentionnés dans le corps du message</span></li>
+    <li class="titem"><div class="tcb" onclick="toggleTask(this)"><i class="ti ti-check"></i></div><span class="tlbl" onclick="toggleTask(this.previousElementSibling)">Conclure avec une formule de politesse et une signature complète</span></li>
+  </ul>
+  <div style="margin-top:0.5rem">
+    <p style="font-size:12px;font-weight:600;color:#555;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.05em">Déposer une capture d'écran ou export de l'e-mail</p>
+    <div class="upload-zone" id="uz3" onclick="document.getElementById('fi3').click()" ondragover="dragOver(event,'uz3')" ondragleave="dragLeave('uz3')" ondrop="dropFile(event,'uz3','fi3','fp3','fn3','fs3')">
+      <input type="file" id="fi3" multiple accept=".png,.jpg,.jpeg,.pdf,.eml,.msg" onchange="handleFile('fi3','uz3','fp3','fn3','fs3',3)">
+      <i class="ti ti-cloud-upload"></i>
+      <p>Cliquez ou glissez-déposez votre fichier ici</p>
+      <p class="hint">Formats acceptés : .png, .jpg, .pdf, .eml, .msg</p>
+    </div>
+    <div class="file-preview" id="fp3">
+      <i class="ti ti-file-description"></i>
+      <span class="fname" id="fn3"></span>
+      <span class="fsize" id="fs3"></span>
+      <button class="remove-file" onclick="removeFile('uz3','fp3','fi3',3)" title="Supprimer"><i class="ti ti-x"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- ======= VALIDATION ======= -->
+<hr class="sep">
+<div class="submit-area">
+  <p class="info-row"><i class="ti ti-user" style="margin-right:5px"></i>Saisissez votre nom avant de valider pour personnaliser votre bilan.</p>
+  <div class="name-row">
+    <input type="text" id="stagiaire-nom" placeholder="Nom" />
+    <input type="text" id="stagiaire-prenom" placeholder="Prénom" />
+  </div>
+  <button class="btn-primary" onclick="submitAll()"><i class="ti ti-check-circle" style="margin-right:6px"></i>Valider mes réponses et voir mon bilan</button>
+</div>
+
+<!-- ======= SCORE ======= -->
+<div class="score-panel" id="scorePanel">
+  <div class="score-top" id="scoreTop">
+    <span class="niv-badge" id="nivBadge"></span>
+    <h2 id="scoreTitle"></h2>
+    <p id="scoreMsg"></p>
+  </div>
+  <div class="score-grid">
+    <div class="sc"><div class="val" id="sc1" style="color:#0066CC">—</div><div class="lbl">Score global</div></div>
+    <div class="sc"><div class="val" id="sc2" style="color:#99CC33">—</div><div class="lbl">Bonnes réponses</div></div>
+    <div class="sc"><div class="val" id="sc3" style="color:#E24B4A">—</div><div class="lbl">À retravailler</div></div>
+  </div>
+  <div class="score-tip" id="scoreTip"></div>
+
+  <!-- RECAP FICHIERS DÉPOSÉS -->
+  <div class="files-recap" id="filesRecap">
+    <h4><i class="ti ti-paperclip" style="margin-right:5px"></i>Fichiers déposés</h4>
+    <div id="filesChips"></div>
+  </div>
+
+  <div class="action-row">
+    <button class="abtn primary" onclick="printResult()"><i class="ti ti-printer"></i> Imprimer / PDF</button>
+    <button class="abtn" onclick="toggleEmail()"><i class="ti ti-mail"></i> Envoyer au formateur</button>
+    <button class="abtn" onclick="copyResult()"><i class="ti ti-copy"></i> Copier le bilan</button>
+  </div>
+
+  <div class="email-section" id="emailSection">
+    <h4><i class="ti ti-send" style="margin-right:5px"></i>Envoyer au formateur par e-mail</h4>
+    <p class="email-note">Saisissez l'adresse e-mail de votre formateur. Votre messagerie s'ouvrira avec le bilan pré-rempli. Vous pourrez ensuite joindre manuellement vos fichiers avant l'envoi.</p>
+    <input type="email" id="formateur-email" placeholder="formateur@esrp-beauvoir.fr" />
+    <button class="email-send-btn" onclick="sendEmail()"><i class="ti ti-send"></i> Ouvrir ma messagerie avec le bilan</button>
+    <p class="confirm-msg" id="emailConfirm"><i class="ti ti-circle-check"></i> Votre messagerie va s'ouvrir avec le bilan pré-rempli. Joignez vos fichiers avant d'envoyer.</p>
+  </div>
+</div>
+
+<p class="footer">Évaluation OPTIM'PRO · ESRP Beauvoir · UGECAM Île-de-France</p>
+</div>
+
+<script>
+const TOTAL=25;
+const ANS={1:'B',2:'C',3:'B',4:'B',5:'B',6:'B',7:'B',8:'B',9:'A',10:'B',11:'B',12:'B',13:'B',14:'B',15:'B',16:'A',17:'B',18:'B',19:'B',20:'B',21:'B',22:'A',23:'B',24:'C',25:'B'};
+const TIPS={
+1:'Les styles de paragraphe garantissent cohérence et permettent de générer une table des matières automatique.',
+2:'Word lit les balises Titre 1, Titre 2… pour construire la TDM. Sans styles, la table des matières automatique ne fonctionne pas.',
+3:'Le publipostage (onglet Mailings) combine un modèle avec une source de données (Excel, CSV) pour générer des courriers individualisés.',
+4:'Les numéros de page s\'insèrent via Insertion > En-tête et pied de page. Cela assure une pagination automatique et professionnelle.',
+5:'Le PDF est le format universel pour diffuser un document final. Il préserve la mise en forme quelle que soit la machine du destinataire.',
+6:'=SOMME(A1:A10) additionne toutes les valeurs de la plage. C\'est la formule de base à maîtriser dans Excel.',
+7:'Le $ fige la référence : $A$1 = entièrement absolue. Indispensable quand on recopie une formule vers d\'autres cellules.',
+8:'Le TCD permet de croiser et synthétiser des données volumineuses par glisser-déposer, sans formules complexes.',
+9:'La mise en forme conditionnelle change couleur, police ou icône selon des règles définies : ex. rouge si valeur négative.',
+10:'Un bon nommage inclut la date (AAAAMMJJ), le type de document et la version. Éviter les espaces et accents dans les noms de fichiers.',
+11:'Le masque des diapositives (Affichage > Masque) contrôle polices, couleurs et logo sur toutes les slides en un seul endroit.',
+12:'La règle d\'or : la diapositive soutient le discours oral, elle ne le remplace pas. Trop de texte tue l\'attention du public.',
+13:'Utiliser "Répondre à tous" par erreur peut exposer des informations à des personnes non concernées. À utiliser avec vigilance.',
+14:'Le phishing est la 1ère cause de compromission de comptes. Ne jamais cliquer sur un lien dans un e-mail suspect.',
+15:'Le Cci (BCC) est utile pour les envois groupés : chaque destinataire ne voit pas les adresses des autres.',
+16:'HTTPS + cadenas = connexion chiffrée. Attention au nom de domaine : un site frauduleux peut aussi utiliser HTTPS.',
+17:'OneDrive et Google Drive permettent le travail collaboratif et la sauvegarde automatique dans le cloud.',
+18:'Un bon prompt est précis, contextuel et indique le format de réponse attendu. Plus il est clair, meilleure est la réponse.',
+19:'Les données RH, clients ou financières ne doivent jamais être saisies dans ChatGPT ou autres IA publiques.',
+20:'Le RGPD (2018) impose consentement, transparence et droit d\'accès. Toute structure traitant des données personnelles doit s\'y conformer.',
+21:'Signaler à votre responsable protège toute l\'organisation. Ne jamais appeler un numéro indiqué dans un e-mail suspect.',
+22:'L\'objet d\'un e-mail professionnel doit permettre au destinataire de comprendre le sujet sans ouvrir le message.',
+23:'Un compte rendu sans décisions ni actions n\'a aucune valeur opérationnelle. Les "next steps" avec responsable et délai sont essentiels.',
+24:'"Cordialement" est la formule standard en contexte professionnel. "Bien cordialement" est légèrement plus chaleureux.',
+25:'Définir les styles en amont évite des heures de reformatage. La table des matières se met à jour en un clic.'
+};
+
+let answered={};
+let uploadedFiles={1:[],2:[],3:[]};
+
+// ---- QUESTIONS ----
+function ans(q,choice){
+  if(answered[q]) return;
+  answered[q]=choice;
+  let btns=document.querySelectorAll('#q'+q+' .obtn');
+  let correct=ANS[q];
+  btns.forEach((b,i)=>{
+    b.disabled=true;
+    let ltr=String.fromCharCode(65+i);
+    if(ltr===correct) b.classList.add('ok');
+    else if(ltr===choice&&choice!==correct) b.classList.add('ko');
+  });
+  let fb=document.getElementById('fb'+q);
+  fb.style.display='block';
+  if(choice===correct){
+    fb.className='fb ok';
+    fb.innerHTML='<strong>Correct !</strong> '+TIPS[q];
+  } else {
+    fb.className='fb ko';
+    fb.innerHTML='<strong>Pas tout à fait.</strong> Bonne réponse : <strong>'+correct+'</strong>. '+TIPS[q];
+  }
+  document.getElementById('qc'+q).classList.add('answered');
+  updateProg();
+}
+
+function updateProg(){
+  let n=Object.keys(answered).length;
+  document.getElementById('prog').style.width=Math.round(n/TOTAL*100)+'%';
+  document.getElementById('prog-lbl').textContent=n+' / '+TOTAL+' réponses';
+}
+
+// ---- TÂCHES ----
+function toggleTask(cb){
+  cb.classList.toggle('done');
+  let lbl=cb.nextElementSibling;
+  if(lbl) lbl.classList.toggle('done');
+}
+
+// ---- UPLOAD ----
+function formatSize(bytes){
+  if(bytes<1024) return bytes+'o';
+  if(bytes<1048576) return Math.round(bytes/1024)+'Ko';
+  return (bytes/1048576).toFixed(1)+'Mo';
+}
+
+function handleFile(inputId,uzId,fpId,fnId,fsId,slot){
+  let input=document.getElementById(inputId);
+  let files=Array.from(input.files);
+  if(!files.length) return;
+  uploadedFiles[slot]=files;
+  showFilePreview(uzId,fpId,fnId,fsId,files);
+}
+
+function showFilePreview(uzId,fpId,fnId,fsId,files){
+  let uz=document.getElementById(uzId);
+  let fp=document.getElementById(fpId);
+  let fn=document.getElementById(fnId);
+  let fs=document.getElementById(fsId);
+  uz.classList.add('has-file');
+  if(files.length===1){
+    fn.textContent=files[0].name;
+    fs.textContent=formatSize(files[0].size);
+  } else {
+    fn.textContent=files.length+' fichiers sélectionnés';
+    let total=files.reduce((a,f)=>a+f.size,0);
+    fs.textContent=formatSize(total)+' total';
+  }
+  fp.classList.add('show');
+}
+
+function removeFile(uzId,fpId,inputId,slot){
+  document.getElementById(uzId).classList.remove('has-file');
+  document.getElementById(fpId).classList.remove('show');
+  document.getElementById(inputId).value='';
+  uploadedFiles[slot]=[];
+}
+
+function dragOver(e,uzId){
+  e.preventDefault();
+  document.getElementById(uzId).classList.add('drag');
+}
+function dragLeave(uzId){
+  document.getElementById(uzId).classList.remove('drag');
+}
+function dropFile(e,uzId,inputId,fpId,fnId,fsId){
+  e.preventDefault();
+  dragLeave(uzId);
+  let slot=parseInt(uzId.replace('uz',''));
+  let files=Array.from(e.dataTransfer.files);
+  if(!files.length) return;
+  uploadedFiles[slot]=files;
+  showFilePreview(uzId,fpId,fnId,fsId,files);
+}
+
+// ---- SUBMIT ----
+function submitAll(){
+  let unanswered=[];
+  for(let i=1;i<=TOTAL;i++) if(!answered[i]) unanswered.push(i);
+  if(unanswered.length>0){
+    if(!confirm('Il reste '+unanswered.length+' question(s) sans réponse. Continuer quand même ?')) return;
+  }
+  let good=0;
+  for(let q in answered) if(answered[q]===ANS[q]) good++;
+  let pct=Math.round(good/TOTAL*100);
+  let nom=document.getElementById('stagiaire-nom').value.trim();
+  let prenom=document.getElementById('stagiaire-prenom').value.trim();
+  let name=(prenom+' '+nom).trim()||'Stagiaire';
+
+  let niv,nivCls,badgeCls,title,msg,tip;
+  if(pct<40){
+    niv='Débutant';nivCls='niv0';badgeCls='niv0-b';
+    title='Niveau débutant – bases à construire';
+    msg='Bonjour '+name+', vous avez obtenu '+pct+'% à cette évaluation. Certaines notions fondamentales restent à consolider, ce qui est tout à fait normal en début de parcours.';
+    tip='Points à travailler prioritairement : les fonctionnalités essentielles de Word (styles, pagination, formats de fichiers), les formules de base dans Excel et les règles de la communication professionnelle par e-mail. Votre formateur vous accompagnera sur ces bases lors des prochaines séances.';
+  } else if(pct<60){
+    niv='Intermédiaire bas';nivCls='niv1';badgeCls='niv1-b';
+    title='Niveau intermédiaire – progression encourageante';
+    msg='Bonjour '+name+', vous avez obtenu '+pct+'% à cette évaluation. Vous maîtrisez les bases mais plusieurs notions méritent d\'être approfondies.';
+    tip='Revoyez notamment : le publipostage Word, les fonctions avancées Excel (références absolues, tableaux croisés dynamiques), et la cybersécurité (phishing, RGPD). Les mises en situation pratiques vous permettront de consolider ces acquis.';
+  } else if(pct<80){
+    niv='Intermédiaire';nivCls='niv2';badgeCls='niv2-b';
+    title='Niveau intermédiaire – bon niveau opérationnel';
+    msg='Bonjour '+name+', vous avez obtenu '+pct+'% à cette évaluation. Vous disposez d\'un bon niveau bureautique et numérique, adapté à la majorité des situations professionnelles.';
+    tip='Quelques points avancés à perfectionner : les fonctionnalités collaboratives (cloud, co-édition), les bonnes pratiques IA en milieu professionnel et les fonctions Excel avancées. Continuez à pratiquer pour atteindre le niveau avancé.';
+  } else {
+    niv='Avancé';nivCls='niv3';badgeCls='niv3-b';
+    title='Niveau avancé – excellente maîtrise';
+    msg='Bonjour '+name+', vous avez obtenu '+pct+'% à cette évaluation. Vous maîtrisez les outils bureautiques et numériques à un très bon niveau.';
+    tip='Vous êtes prêt(e) pour une formation qualifiante ou un poste nécessitant des compétences bureautiques confirmées. Continuez à explorer les fonctionnalités avancées de Microsoft 365 et les outils d\'IA pour vous démarquer.';
+  }
+
+  document.getElementById('scoreTop').className='score-top '+nivCls;
+  document.getElementById('nivBadge').className='niv-badge '+badgeCls;
+  document.getElementById('nivBadge').textContent=niv;
+  document.getElementById('scoreTitle').textContent=title;
+  document.getElementById('scoreMsg').textContent=msg;
+  document.getElementById('scoreTip').textContent=tip;
+  document.getElementById('sc1').textContent=pct+'%';
+  document.getElementById('sc2').textContent=good+'/'+TOTAL;
+  document.getElementById('sc3').textContent=(TOTAL-good)+'/'+TOTAL;
+
+  // Recap fichiers
+  let chips='';
+  let labels={1:'Mise en situation 1 (Word/PDF)',2:'Mise en situation 2 (Excel)',3:'Mise en situation 3 (E-mail)'};
+  let allFiles=[];
+  for(let s=1;s<=3;s++){
+    if(uploadedFiles[s].length){
+      uploadedFiles[s].forEach(f=>{
+        chips+='<span class="file-chip"><i class="ti ti-paperclip"></i>'+f.name+'</span>';
+        allFiles.push(f.name);
+      });
+    }
+  }
+  document.getElementById('filesChips').innerHTML=chips||(chips='<span class="no-files">Aucun fichier déposé pour les exercices pratiques.</span>');
+  
+  let panel=document.getElementById('scorePanel');
+  panel.classList.add('show');
+  setTimeout(()=>panel.scrollIntoView({behavior:'smooth',block:'center'}),100);
+  window._scoreData={name,pct,good,niv,title,msg,tip,allFiles};
+}
+
+// ---- ACTIONS ----
+function printResult(){
+  let d=window._scoreData;
+  if(!d){alert('Validez d\'abord vos réponses.');return;}
+  let filesHtml=d.allFiles.length
+    ? d.allFiles.map(f=>'<span style="display:inline-block;background:#E3F0FF;color:#003880;border-radius:99px;padding:3px 12px;font-size:12px;font-weight:600;margin:2px">📎 '+f+'</span>').join('')
+    : '<span style="color:#aaa;font-style:italic;font-size:12px">Aucun fichier joint</span>';
+  let w=window.open('','_blank');
+  w.document.write('<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><title>Bilan – '+d.name+'</title><style>body{font-family:Arial,sans-serif;max-width:700px;margin:40px auto;color:#222}.stripe{height:6px;background:linear-gradient(to right,#0066CC 25%,#CC0066 25%,#CC0066 50%,#99CC33 50%,#99CC33 75%,#FF9933 75%);margin-bottom:22px}h1{color:#0066CC;font-size:20px;margin-bottom:4px}.badge{display:inline-block;background:#E3F0FF;color:#003880;padding:4px 14px;border-radius:99px;font-size:13px;font-weight:bold;margin:12px 0 6px}.score{font-size:38px;font-weight:bold;color:#0066CC;margin:4px 0 14px}.grid{display:flex;gap:16px;margin-bottom:18px}.gc{border:1px solid #ddd;border-radius:8px;padding:14px 20px;text-align:center;flex:1}.gc .v{font-size:24px;font-weight:bold}.gc .l{font-size:11px;color:#666;margin-top:4px}p{font-size:14px;line-height:1.6;margin-bottom:10px}.tip{background:#f5f5f5;border-left:4px solid #0066CC;padding:12px 16px;font-size:13px;line-height:1.7;margin:14px 0}.files-box{border:1px solid #ddd;border-radius:8px;padding:12px 16px;margin:14px 0}.files-box h4{font-size:13px;font-weight:bold;margin-bottom:8px;color:#555}.footer{margin-top:30px;font-size:11px;color:#aaa;border-top:1px solid #eee;padding-top:10px}</style></head><body><div class="stripe"></div><h1>Évaluation Bureautique &amp; Numérique — OPTIM\'PRO</h1><p style="font-size:13px;color:#666;margin-bottom:14px">ESRP Beauvoir · UGECAM Île-de-France</p><p><strong>Stagiaire :</strong> '+d.name+' &nbsp;|&nbsp; <strong>Date :</strong> '+new Date().toLocaleDateString('fr-FR')+'</p><div class="badge">'+d.niv+'</div><div class="score">'+d.pct+'%</div><div class="grid"><div class="gc"><div class="v" style="color:#0066CC">'+d.pct+'%</div><div class="l">Score global</div></div><div class="gc"><div class="v" style="color:#99CC33">'+d.good+'/25</div><div class="l">Bonnes réponses</div></div><div class="gc"><div class="v" style="color:#E24B4A">'+(25-d.good)+'/25</div><div class="l">À retravailler</div></div></div><p>'+d.msg+'</p><div class="tip">'+d.tip+'</div><div class="files-box"><h4>📎 Fichiers déposés pour les exercices pratiques</h4>'+filesHtml+'</div><div class="footer">Document généré automatiquement · Évaluation OPTIM\'PRO · ESRP Beauvoir UGECAM IDF</div></body></html>');
+  w.document.close();
+  setTimeout(()=>w.print(),400);
+}
+
+function toggleEmail(){
+  let sec=document.getElementById('emailSection');
+  sec.style.display=sec.style.display==='block'?'none':'block';
+}
+
+function sendEmail(){
+  let d=window._scoreData;
+  if(!d){alert('Validez d\'abord vos réponses.');return;}
+  let email=document.getElementById('formateur-email').value.trim();
+  if(!email){alert('Saisissez l\'adresse e-mail du formateur.');return;}
+  let filesNote=d.allFiles.length
+    ? 'Fichiers déposés : '+d.allFiles.join(', ')
+    : 'Aucun fichier joint (à joindre manuellement si nécessaire)';
+  let subject=encodeURIComponent('Bilan évaluation bureautique – '+d.name+' – '+d.niv);
+  let body=encodeURIComponent(
+    'Bonjour,\n\nVoici le bilan de l\'évaluation bureautique et numérique OPTIM\'PRO :\n\n'+
+    'Stagiaire : '+d.name+'\nDate : '+new Date().toLocaleDateString('fr-FR')+'\nNiveau atteint : '+d.niv+'\nScore : '+d.pct+'% ('+d.good+'/25 bonnes réponses)\n\n'+
+    d.tip+'\n\n— Exercices pratiques —\n'+filesNote+
+    '\n\nMerci de trouver en pièce jointe les fichiers réalisés lors des mises en situation pratiques.\n\nCordialement,\n'+d.name
+  );
+  window.location.href='mailto:'+email+'?subject='+subject+'&body='+body;
+  document.getElementById('emailConfirm').style.display='block';
+}
+
+function copyResult(){
+  let d=window._scoreData;
+  if(!d){alert('Validez d\'abord vos réponses.');return;}
+  let filesNote=d.allFiles.length ? 'Fichiers déposés : '+d.allFiles.join(', ') : 'Aucun fichier joint.';
+  let txt='BILAN ÉVALUATION BUREAUTIQUE – OPTIM\'PRO – ESRP Beauvoir\n'+'='.repeat(55)+'\n'+
+    'Stagiaire : '+d.name+'\nDate : '+new Date().toLocaleDateString('fr-FR')+'\nNiveau : '+d.niv+'\nScore : '+d.pct+'% ('+d.good+'/25)\n\n'+
+    d.msg+'\n\n'+d.tip+'\n\n'+filesNote+'\n\nDocument généré par l\'outil d\'évaluation OPTIM\'PRO · ESRP Beauvoir UGECAM IDF';
+  navigator.clipboard.writeText(txt)
+    .then(()=>alert('Bilan copié dans le presse-papiers !'))
+    .catch(()=>alert('Impossible de copier automatiquement. Utilisez le bouton Imprimer.'));
+}
+</script>
+</body>
+</html>
